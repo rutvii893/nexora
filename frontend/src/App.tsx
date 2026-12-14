@@ -13,6 +13,8 @@ import { DashboardPage } from './pages/DashboardPage'
 import { NotesPage } from './pages/NotesPage'
 import { DocumentsPage } from './pages/DocumentsPage'
 import { AssistantPage } from './pages/AssistantPage'
+import { KnowledgeGraphPage } from './pages/KnowledgeGraphPage'
+import { StudyModePage } from './pages/StudyModePage'
 import { TeamPage } from './pages/TeamPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -44,6 +46,8 @@ export function App() {
                 <Route path="/notes" element={<NotesPage />} />
                 <Route path="/documents" element={<DocumentsPage />} />
                 <Route path="/assistant" element={<AssistantPage />} />
+                <Route path="/graph" element={<KnowledgeGraphPage />} />
+                <Route path="/study" element={<StudyModePage />} />
                 <Route path="/team" element={<TeamPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
               </Route>

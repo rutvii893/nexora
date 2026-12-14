@@ -115,7 +115,8 @@ export const DocumentsPage: React.FC = () => {
         file.name
       )
       if (res.success && res.data) {
-        setDocuments((prev) => [res.data, ...prev])
+        const uploadedDoc = res.data
+        setDocuments((prev) => [uploadedDoc, ...prev])
       } else {
         setErrorMsg(res.error?.message || 'File upload failed.')
       }

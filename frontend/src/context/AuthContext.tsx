@@ -21,7 +21,13 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [session, setSession] = useState<Session | null>(null)
+const isDemoModeEnabled = import.meta.env.VITE_ENABLE_DEMO_AUTH === 'true'
+
   const [user, setUser] = useState<User | null>(() => {
+    if (!isDemoModeEnabled) {
+      localStorage.removeItem('nexora_demo_user')
+      return null
+    }
     const savedDemo = localStorage.getItem('nexora_demo_user')
     return savedDemo ? JSON.parse(savedDemo) : null
   })
@@ -60,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           full_name: newSession.user.user_metadata?.full_name || newSession.user.email?.split('@')[0],
           avatar_url: newSession.user.user_metadata?.avatar_url,
         })
-      } else if (!localStorage.getItem('nexora_demo_user')) {
+      } else if (!(isDemoModeEnabled && localStorage.getItem('nexora_demo_user'))) {
         setUser(null)
       }
       setLoading(false)
@@ -71,7 +77,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [])
 
-  const login = async (email: string, password: str): Promise<{ error?: string }> => {
+  const login = async (email: string, password: string): Promise<{ error?: string }> => {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -139,6 +145,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }
 
   const signInDemoUser = () => {
+    if (!isDemoModeEnabled) {
+      console.warn('Demo authentication is disabled.')
+      return
+    }
     const demoUser: User = {
       id: '00000000-0000-0000-0000-000000000001',
       email: 'alex.rivas@nexora.ai',

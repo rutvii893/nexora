@@ -5,6 +5,8 @@ import {
   FileText,
   FolderArchive,
   BotMessageSquare,
+  Network,
+  GraduationCap,
   Users,
   Settings,
   Sparkles,
@@ -25,6 +27,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenSearch }) => {
     { name: 'AI Assistant', path: '/assistant', icon: BotMessageSquare, badge: 'RAG' },
     { name: 'Notes & Library', path: '/notes', icon: FileText },
     { name: 'Documents', path: '/documents', icon: FolderArchive },
+    { name: 'Knowledge Graph', path: '/graph', icon: Network },
+    { name: 'Study Mode', path: '/study', icon: GraduationCap },
     { name: 'Team & Members', path: '/team', icon: Users },
     { name: 'Settings', path: '/settings', icon: Settings },
   ]
